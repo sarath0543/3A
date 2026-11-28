@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Fee Management Portal</title>
+  <title>3A Fee Management Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -11,39 +11,39 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="index.css">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline' 'unsafe-eval'; img-src 'self' data: https:; font-src 'self' https: data:;">
-
 </head>
-<body class="bg-emerald-50/40 min-h-screen text-slate-800 antialiased pb-12">
+<body class="min-h-screen antialiased pb-12">
 
-  <header class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+  <!-- Wood Grain Header -->
+  <header class="wood-surface text-amber-50 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
       <div class="flex items-center space-x-3">
-        <div class="bg-white/10 p-2 rounded-xl backdrop-blur-md">
-          <i data-lucide="graduation-cap" class="w-7 h-7 text-emerald-200"></i>
+        <div class="bg-amber-100/15 p-2 rounded-xl border border-amber-200/30 shadow-inner">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-100"></i>
         </div>
         <div>
-          <h1 class="text-xl font-bold tracking-tight">3A Fee Pending Status</h1>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-50">3A Fee Pending Status</h1>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 space-y-5">
 
     <!-- Search Section -->
-    <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 relative">
+    <section class="marble-glass rounded-2xl p-4 sm:p-5 relative">
       <div class="max-w-md mx-auto text-center space-y-3">
-        <h2 class="text-base font-bold text-slate-800">Enter Last 3 Digits of Roll Number</h2>
-               
-        <form onsubmit="handleSearch(event)" class="space-y-3">
-          <div class="flex flex-col sm:flex-row items-center border-2 border-emerald-200 focus-within:border-emerald-600 rounded-xl overflow-hidden bg-slate-50 shadow-sm">
-            <span class="bg-emerald-100 text-emerald-900 font-bold px-4 py-3 text-sm w-full sm:w-auto text-center border-b sm:border-b-0 sm:border-r border-emerald-200 tracking-wider">
+        <h2 class="text-sm sm:text-base font-bold text-[#2c221a]">Enter Last 3 Digits of Roll Number</h2>
+
+        <form onsubmit="handleSearch(event)" class="space-y-2.5">
+          <div class="flex flex-col sm:flex-row items-center bg-[#faf6f0]/95 border border-[#cbbba4] focus-within:border-[#6b472a] rounded-xl overflow-hidden shadow-sm">
+            <span class="bg-[#efe7da] text-[#4a3520] font-bold px-4 py-2.5 text-sm w-full sm:w-auto text-center border-b sm:border-b-0 sm:border-r border-[#dfd3c1] tracking-wider">
               160924737
             </span>
-            <input type="text" id="rollSuffixInput" maxlength="3" placeholder="007" 
-                   class="px-4 py-3 text-base font-semibold text-slate-800 focus:outline-none bg-transparent w-full text-center tracking-widest">
+            <input type="text" id="rollSuffixInput" maxlength="3" inputmode="numeric" placeholder="007"
+                   class="px-4 py-2.5 text-base font-bold text-[#2c221a] focus:outline-none bg-transparent w-full text-center tracking-widest">
           </div>
-          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+          <button type="submit" class="w-full wood-btn font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
             <i data-lucide="search" class="w-4 h-4"></i> Check Status
           </button>
         </form>
@@ -53,44 +53,44 @@
     </section>
 
     <!-- Main Table Section -->
-    <div id="mainTableSection" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between border-b border-emerald-200/60 pb-3 gap-3">
+    <div id="mainTableSection" class="space-y-3.5">
+      <div class="marble-glass rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex gap-2 w-full sm:w-auto">
-          <button onclick="switchTab('paid')" id="tab-paid" 
-                  class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-emerald-600 text-white shadow-sm">
+          <button onclick="switchTab('paid')" id="tab-paid"
+                  class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm wood-btn">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i> Paid Fee
           </button>
-          <button onclick="switchTab('pending')" id="tab-pending" 
-                  class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-white text-slate-600 hover:bg-emerald-50 border border-slate-200">
+          <button onclick="switchTab('pending')" id="tab-pending"
+                  class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition bg-[#faf6f0]/90 text-[#4a3520] hover:bg-[#f2eadc] border border-[#d6c8b4]">
             <i data-lucide="clock" class="w-4 h-4"></i> Pending Fee
           </button>
         </div>
 
         <div class="flex items-center gap-2 justify-between w-full sm:w-auto">
-          <span class="text-xs font-medium text-slate-400">Export:</span>
+          <span class="text-xs font-semibold text-[#6b533b]">Export:</span>
           <div class="flex items-center gap-1.5">
-            <button onclick="exportToPDF()" title="Export PDF" class="p-2.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl border border-rose-200 transition">
+            <button onclick="exportToPDF()" title="Export PDF" class="p-2 bg-[#faf6f0]/90 text-[#7c3f2c] hover:bg-[#f2eadc] rounded-xl border border-[#d6c8b4] transition shadow-sm">
               <i data-lucide="file-text" class="w-4 h-4"></i>
             </button>
-            <button onclick="exportToExcel()" title="Export Excel" class="p-2.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition">
+            <button onclick="exportToExcel()" title="Export Excel" class="p-2 bg-[#faf6f0]/90 text-[#3e5c3a] hover:bg-[#f2eadc] rounded-xl border border-[#d6c8b4] transition shadow-sm">
               <i data-lucide="sheet" class="w-4 h-4"></i>
             </button>
-            <button onclick="fetchSheetData()" title="Refresh Data" class="p-2.5 bg-slate-100 text-slate-600 hover:bg-slate-200 rounded-xl border border-slate-200 transition">
+            <button onclick="fetchSheetData(false)" title="Refresh Data" class="p-2 bg-[#faf6f0]/90 text-[#4a3520] hover:bg-[#f2eadc] rounded-xl border border-[#d6c8b4] transition shadow-sm">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
-            <button onclick="toggleMainTable()" title="Close Records Table" class="p-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl shadow transition flex items-center justify-center">
+            <button onclick="toggleMainTable()" title="Close Records Table" class="p-2 wood-btn rounded-xl flex items-center justify-center">
               <i data-lucide="x" class="w-4 h-4 font-bold"></i>
             </button>
           </div>
         </div>
       </div>
 
-      <section id="tableContainer" class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
+      <section id="tableContainer" class="marble-glass rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm border-collapse">
-            <thead class="bg-emerald-50/80 text-emerald-950 font-semibold border-b border-emerald-100" id="tableHead"></thead>
-            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
-            <tfoot id="tableFooter" class="bg-emerald-900 text-white font-bold"></tfoot>
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="marble-table-head text-[#3b2918] font-semibold border-b border-[#d6c8b4]" id="tableHead"></thead>
+            <tbody id="tableBody" class="divide-y divide-[#d6c8b4]/60 marble-table-body"></tbody>
+            <tfoot id="tableFooter" class="wood-surface text-amber-50 font-bold"></tfoot>
           </table>
         </div>
       </section>
@@ -98,55 +98,55 @@
   </main>
 
   <!-- Payment Confirmation Modal -->
-  <div id="paymentModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative border border-emerald-100 space-y-4">
-      <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition">
+  <div id="paymentModal" class="fixed inset-0 bg-[#2c221a]/35 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="marble-modal rounded-2xl max-w-md w-full p-5 relative space-y-4">
+      <button onclick="closePaymentModal()" class="absolute top-4 right-4 text-[#6b533b] hover:text-[#2c221a] p-1.5 rounded-lg hover:bg-[#efe7da] transition">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
       <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-emerald-100 text-emerald-800 rounded-xl">
+        <div class="p-2.5 bg-[#efe7da] text-[#5c3d24] rounded-xl border border-[#d6c8b4] shadow-sm">
           <i data-lucide="credit-card" class="w-6 h-6"></i>
         </div>
         <div>
-          <h3 class="text-base font-bold text-slate-800">Process Fee Payment</h3>
-          <p class="text-xs text-slate-500" id="modalHallTicketDisplay"></p>
+          <h3 class="text-base font-bold text-[#2c221a]">Process Fee Payment</h3>
+          <p class="text-xs font-medium text-[#7a5b3e]" id="modalHallTicketDisplay"></p>
         </div>
       </div>
 
-      <div class="bg-emerald-50/60 p-3 rounded-xl border border-emerald-100 text-xs space-y-1">
+      <div class="bg-[#f5efe6] p-3 rounded-xl border border-[#dfd3c1] text-xs space-y-1">
         <div class="flex justify-between">
-          <span class="text-slate-500">Bill Amount Due:</span>
-          <strong class="text-emerald-900 text-sm" id="modalBillAmountDisplay">₹0</strong>
+          <span class="text-[#6b533b]">Bill Amount Due:</span>
+          <strong class="text-[#8a5a24] text-sm" id="modalBillAmountDisplay">₹0</strong>
         </div>
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-700">Re-type Total Bill Amount to Confirm (₹):</label>
-        <input type="number" id="modalVerifyAmountInput" placeholder="Enter bill amount" 
-               class="w-full px-3.5 py-2.5 border-2 border-emerald-200 focus:border-emerald-600 rounded-xl font-bold text-slate-800 focus:outline-none text-sm">
+        <label class="block text-xs font-semibold text-[#4a3520]">Re-type Total Bill Amount to Confirm (₹):</label>
+        <input type="number" id="modalVerifyAmountInput" placeholder="Enter bill amount"
+               class="w-full px-3.5 py-2.5 bg-[#faf6f0] border border-[#cbbba4] focus:border-[#6b472a] rounded-xl font-bold text-[#2c221a] focus:outline-none text-sm">
       </div>
 
       <!-- Payment Mode Selection -->
       <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-700">Select Payment Mode:</label>
-        <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-emerald-200">
-          <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
-            <input type="radio" name="modalPaymentMode" value="online" checked class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+        <label class="block text-xs font-semibold text-[#4a3520]">Select Payment Mode:</label>
+        <div class="flex items-center gap-4 bg-[#efe7da]/80 p-3 rounded-xl border border-[#dfd3c1]">
+          <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#3b2918]">
+            <input type="radio" name="modalPaymentMode" value="online" checked class="w-4 h-4 accent-[#6b472a]">
             <span>Online</span>
           </label>
-          <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
-            <input type="radio" name="modalPaymentMode" value="cash" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+          <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#3b2918]">
+            <input type="radio" name="modalPaymentMode" value="cash" class="w-4 h-4 accent-[#6b472a]">
             <span>Cash</span>
           </label>
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closePaymentModal()" class="px-4 py-2 border border-slate-200 text-slate-600 rounded-xl text-xs font-semibold hover:bg-slate-50 transition">
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closePaymentModal()" class="px-4 py-2 bg-[#faf6f0] border border-[#d6c8b4] text-[#4a3520] rounded-xl text-xs font-semibold hover:bg-[#efe7da] transition">
           Cancel
         </button>
-        <button onclick="confirmModalPayment()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
+        <button onclick="confirmModalPayment()" class="px-5 py-2 wood-btn rounded-xl text-xs font-bold flex items-center gap-1.5">
           <i data-lucide="check" class="w-4 h-4"></i> Submit & Mark Paid
         </button>
       </div>
