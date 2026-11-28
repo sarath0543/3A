@@ -1,4 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 body {
   font-family: 'Inter', sans-serif;
+  color: #2c221a;
+  background-color: #ebe6de;
+  background-image:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.45) 68%, rgba(255, 255, 255, 0.1) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cdefs%3E%3Cfilter id='veinBlur'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-20,60 C120,140 190,260 280,410 C340,510 430,560 540,620' stroke='%239c7338' stroke-width='11' stroke-opacity='0.24' fill='none' filter='url(%23veinBlur)'/%3E%3Cpath d='M-10,72 C130,152 195,268 286,418 C345,515 435,565 545,625' stroke='%236e4d20' stroke-width='3' stroke-opacity='0.32' fill='none'/%3E%3Cpath d='M360,-20 C410,130 455,240 525,380 C560,450 585,520 620,610' stroke='%23a87e41' stroke-width='14' stroke-opacity='0.22' fill='none' filter='url(%23veinBlur)'/%3E%3Cpath d='M368,-15 C418,135 462,245 532,385' stroke='%23785525' stroke-width='2.5' stroke-opacity='0.34' fill='none'/%3E%3Cpath d='M120,-10 C180,110 210,220 265,330' stroke='%23b59056' stroke-width='5' stroke-opacity='0.20' fill='none'/%3E%3Cpath d='M40,340 C130,410 180,490 240,610' stroke='%238c6835' stroke-width='4' stroke-opacity='0.22' fill='none'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 22%, rgba(168, 166, 163, 0.36) 0%, transparent 52%),
+    radial-gradient(ellipse at 25% 75%, rgba(154, 152, 149, 0.32) 0%, transparent 48%),
+    radial-gradient(ellipse at 78% 30%, rgba(246, 239, 226, 0.85) 0%, transparent 58%),
+    radial-gradient(ellipse at 72% 82%, rgba(235, 224, 204, 0.80) 0%, transparent 55%),
+    linear-gradient(105deg, #cfcecc 0%, #dcdad6 34%, #efe9de 62%, #f6f1e7 100%);
+  background-attachment: fixed;
+  background-size: 100% 100%, 600px 600px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Rich Walnut / Teak Wood Grain Pattern (Header & Table Footer) */
+.wood-surface {
+  background-color: #5c3d24;
+  background-image:
+    linear-gradient(180deg, rgba(255, 244, 228, 0.14) 0%, rgba(28, 16, 8, 0.28) 100%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(42, 24, 12, 0.22) 0px,
+      rgba(42, 24, 12, 0.22) 2px,
+      transparent 2px,
+      transparent 9px,
+      rgba(138, 94, 54, 0.18) 9px,
+      rgba(138, 94, 54, 0.18) 12px,
+      transparent 12px,
+      transparent 23px
+    ),
+    repeating-radial-gradient(
+      ellipse at 25% 50%,
+      rgba(54, 32, 16, 0.18) 0px,
+      rgba(54, 32, 16, 0.18) 3px,
+      transparent 3px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, #6e492b 0%, #52351e 50%, #664327 100%);
+  border-bottom: 1px solid rgba(214, 185, 145, 0.45);
+  box-shadow: 0 6px 22px rgba(44, 28, 14, 0.22), inset 0 1px 0 rgba(255, 243, 224, 0.28);
+}
+
+/* Warm Oak / Teak Wood Button */
+.wood-btn {
+  background-color: #6b472a;
+  background-image:
+    linear-gradient(180deg, rgba(255, 248, 236, 0.18) 0%, rgba(36, 20, 9, 0.22) 100%),
+    repeating-linear-gradient(
+      94deg,
+      rgba(44, 25, 12, 0.20) 0px,
+      rgba(44, 25, 12, 0.20) 1.5px,
+      transparent 1.5px,
+      transparent 7px,
+      rgba(156, 108, 64, 0.18) 7px,
+      rgba(156, 108, 64, 0.18) 10px,
+      transparent 10px,
+      transparent 18px
+    ),
+    linear-gradient(135deg, #7a5232 0%, #5c3c22 100%);
+  color: #fdf8f2;
+  border: 1px solid rgba(219, 192, 154, 0.55);
+  box-shadow: 0 3px 10px rgba(62, 39, 20, 0.22), inset 0 1px 0 rgba(255, 247, 235, 0.32);
+  transition: all 0.18s ease;
+}
+
+.wood-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-0.5px);
+}
+
+/* 12mm Single One-Way Frosted Glass over Marble */
+.marble-glass {
+  background: linear-gradient(135deg, rgba(244, 238, 228, 0.78) 0%, rgba(251, 247, 240, 0.72) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.96);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-right: 1px solid rgba(186, 173, 154, 0.55);
+  border-bottom: 1.5px solid rgba(156, 141, 120, 0.45);
+  box-shadow:
+    0 12px 28px -6px rgba(58, 43, 28, 0.10),
+    0 4px 10px -2px rgba(58, 43, 28, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Matching Warm Cream-Marble Table Body & Header */
+.marble-table-head {
+  background: rgba(238, 229, 215, 0.85);
+}
+
+.marble-table-body {
+  background: rgba(247, 241, 232, 0.58);
+}
+
+.marble-table-row:nth-child(even) {
+  background: rgba(238, 230, 217, 0.42);
+}
+
+.marble-table-row:hover {
+  background: rgba(232, 220, 202, 0.75);
+}
+
+/* 12mm Glass Modal */
+.marble-modal {
+  background: rgba(249, 244, 236, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1.5px solid #ffffff;
+  border-left: 1.5px solid #ffffff;
+  border-right: 1px solid #d6c8b4;
+  border-bottom: 1.5px solid #b59f82;
+  box-shadow: 0 24px 48px -12px rgba(48, 34, 20, 0.24), inset 0 1px 0 #ffffff;
 }
